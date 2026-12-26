@@ -61,18 +61,6 @@ export function SiguatepequeHeritage() {
 
     setSubmitting(true);
     try {
-      await fetch('/api/contact', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: name.trim(),
-          phone: phone.trim(),
-          email: email.trim(),
-          station,
-          message: message.trim(),
-        }),
-      }).catch(() => null);
-
       setWhatsappReadyUrl(waUrl);
 
       // Open WhatsApp directly using a transient anchor element without window.open

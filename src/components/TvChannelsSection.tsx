@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import Hls from 'hls.js';
+import type Hls from 'hls.js';
 import { Tv, Play, RefreshCw, Volume2, VolumeX } from 'lucide-react';
 import { TV_CHANNELS, type TvChannelId } from '../data/stations';
 
@@ -16,6 +16,7 @@ export function TvChannelsSection({ onTvStartPlaying }: TvChannelsSectionProps) 
 
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const hlsRef = useRef<Hls | null>(null);
+  const loadRequestIdRef = useRef(0);
 
   const selectedChannel =
     TV_CHANNELS.find((c) => c.id === selectedChannelId) ?? TV_CHANNELS[0];
@@ -24,6 +25,7 @@ export function TvChannelsSection({ onTvStartPlaying }: TvChannelsSectionProps) 
     const video = videoRef.current;
     if (!video) return;
 
+    const requestId = ++loadRequestIdRef.current;
     setTvError(null);
 
     if (hlsRef.current) {
@@ -47,40 +49,54 @@ export function TvChannelsSection({ onTvStartPlaying }: TvChannelsSectionProps) 
       }
     };
 
-    if (Hls.isSupported()) {
-      const hls = new Hls({
-        enableWorker: true,
-        lowLatencyMode: false,
-        backBufferLength: 30,
-        maxBufferLength: 30,
-      });
-      hlsRef.current = hls;
-      hls.loadSource(src);
-      hls.attachMedia(video);
-
-      hls.on(Hls.Events.MANIFEST_PARSED, () => {
-        attemptPlay();
-      });
-
-      hls.on(Hls.Events.ERROR, (_event, data) => {
-        if (!data.fatal) return;
-        if (data.type === Hls.ErrorTypes.NETWORK_ERROR) {
-          hls.startLoad();
-        } else if (data.type === Hls.ErrorTypes.MEDIA_ERROR) {
-          hls.recoverMediaError();
-        } else {
-          setTvError(
-            'La señal de video tuvo una interrupción o está fuera de línea en este momento.'
-          );
-        }
-      });
-    } else if (video.canPlayType('application/vnd.apple.mpegurl')) {
+    if (video.canPlayType('application/vnd.apple.mpegurl')) {
       video.src = src;
       video.load();
       attemptPlay();
-    } else {
-      setTvError('Tu navegador no soporta reproducción de video HLS en directo.');
+      return;
     }
+
+    void import('hls.js')
+      .then(({ default: HlsCtor }) => {
+        if (loadRequestIdRef.current !== requestId) return;
+
+        if (!HlsCtor.isSupported()) {
+          setTvError('Tu navegador no soporta reproducción de video HLS en directo.');
+          return;
+        }
+
+        const hls = new HlsCtor({
+          enableWorker: true,
+          lowLatencyMode: false,
+          backBufferLength: 30,
+          maxBufferLength: 30,
+        });
+        hlsRef.current = hls;
+        hls.loadSource(src);
+        hls.attachMedia(video);
+
+        hls.on(HlsCtor.Events.MANIFEST_PARSED, () => {
+          attemptPlay();
+        });
+
+        hls.on(HlsCtor.Events.ERROR, (_event, data) => {
+          if (!data.fatal) return;
+          if (data.type === HlsCtor.ErrorTypes.NETWORK_ERROR) {
+            hls.startLoad();
+          } else if (data.type === HlsCtor.ErrorTypes.MEDIA_ERROR) {
+            hls.recoverMediaError();
+          } else {
+            setTvError(
+              'La señal de video tuvo una interrupción o está fuera de línea en este momento.'
+            );
+          }
+        });
+      })
+      .catch(() => {
+        if (loadRequestIdRef.current === requestId) {
+          setTvError('No se pudo inicializar el reproductor de video.');
+        }
+      });
   }
 
   useEffect(() => {

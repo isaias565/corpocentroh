@@ -1,7 +1,7 @@
 export type StationId = 'lacentro' | 'pinares' | 'sensa' | 'sentimientos';
 export type TvChannelId = 'tvcentrohd' | 'tvcentromas';
 
-export const CORPOCENTROH_LOGO = '/src/assets/images/corpocentroh_logo.png';
+export const CORPOCENTROH_LOGO = '/src/assets/images/corpocentroh_logo.webp';
 export const CORPOCENTROH_WHATSAPP_NUMBER = '50431459158';
 export const CORPOCENTROH_WHATSAPP_DISPLAY = '+504 3145-9158';
 export const WORLDWEBCONNECT_WHATSAPP_NUMBER = '50370963727';
@@ -49,9 +49,9 @@ export interface TvChannel {
   hlsUrl: string;
 }
 
-export const HERO_PINE_IMAGE = '/src/assets/images/siguatepeque_pine_sunrise_1795022912873.jpg';
-export const PUBLICIDAD_IMAGE = '/src/assets/images/publicidad_clinica_damaris.png';
-export const INFORMATIVO_IMAGE = '/src/assets/images/fon.jpg';
+export const HERO_PINE_IMAGE = '/src/assets/images/siguatepeque_pine_sunrise.webp';
+export const PUBLICIDAD_IMAGE = '/src/assets/images/publicidad_clinica_damaris.webp';
+export const INFORMATIVO_IMAGE = '/src/assets/images/fon.webp';
 
 export const TV_CHANNELS: TvChannel[] = [
   {
@@ -61,7 +61,7 @@ export const TV_CHANNELS: TvChannel[] = [
     tagline: 'Noticieros, cultura, deportes y eventos en vivo de la zona central',
     description:
       'La señal televisiva principal de CORPOCENTROH transmitiendo desde Siguatepeque con cobertura informativa, entretenimiento familiar y programas en vivo.',
-    logoImage: '/src/assets/images/tv_centro_hd.png',
+    logoImage: '/src/assets/images/tv_centro_hd.webp',
     hlsUrl: 'https://cloud2.streaminglivehd.com:1936/8032/8032/playlist.m3u8',
   },
   {
@@ -71,7 +71,7 @@ export const TV_CHANNELS: TvChannel[] = [
     tagline: 'Variedad, música audiovisual, comunidad y programación especial',
     description:
       'Segunda señal digital de CORPOCENTROH dedicada a programación variada, especiales musicales, espacios juveniles y transmisiones comunitarias.',
-    logoImage: '/src/assets/images/tv_centro_mas.png',
+    logoImage: '/src/assets/images/tv_centro_mas.webp',
     hlsUrl: 'https://cloud2.streaminglivehd.com:1936/8004/8004/playlist.m3u8',
   },
 ];
@@ -87,7 +87,7 @@ export const STATIONS: RadioStation[] = [
       'La emisora pionera de Siguatepeque y voz emblemática del altiplano central. Información regional, transmisiones deportivas, rancheras y compañía diaria para toda la familia.',
     accentHex: '#1B4D3E',
     surfaceTint: '#EAF2EE',
-    coverImage: '/src/assets/images/station_lacentro.png',
+    coverImage: '/src/assets/images/station_lacentro.webp',
     streamProxyUrl: '/api/stream/lacentro',
     directStreamUrl: 'http://104.238.205.103:8156/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
@@ -149,7 +149,7 @@ export const STATIONS: RadioStation[] = [
       'Inspirada en los pinares de Siguatepeque, acompaña tus mañanas y viajes por la carretera CA-5 con música variada, cultura local y mensajes positivos.',
     accentHex: '#0F5C4D',
     surfaceTint: '#E8F3F0',
-    coverImage: '/src/assets/images/station_pinares.png',
+    coverImage: '/src/assets/images/station_pinares.webp',
     streamProxyUrl: '/api/stream/pinares',
     directStreamUrl: 'http://104.238.205.103:8520/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
@@ -202,7 +202,7 @@ export const STATIONS: RadioStation[] = [
       'La frecuencia con el pulso joven de Comayagua y Siguatepeque. Estrenos musicales, pop en español, ritmo urbano limpio y conexión directa con los oyentes.',
     accentHex: '#B45309',
     surfaceTint: '#FBF3E6',
-    coverImage: '/src/assets/images/station_sensa.png',
+    coverImage: '/src/assets/images/station_sensa.webp',
     streamProxyUrl: '/api/stream/sensa',
     directStreamUrl: 'http://104.238.205.103:8516/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
@@ -255,7 +255,7 @@ export const STATIONS: RadioStation[] = [
       'Tu refugio musical para dedicar canciones, disfrutar clásicos románticos, boleros eternos y ritmos gruperos con el calor humano de nuestra gente.',
     accentHex: '#881337',
     surfaceTint: '#F9ECEF',
-    coverImage: '/src/assets/images/station_sentimientos.png',
+    coverImage: '/src/assets/images/station_sentimientos.webp',
     streamProxyUrl: '/api/stream/sentimientos',
     directStreamUrl: 'http://104.238.205.103:8526/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
