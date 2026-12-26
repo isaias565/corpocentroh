@@ -15,19 +15,19 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 
 const STREAM_TARGETS: Record<string, { url: string; label: string }> = {
   lacentro: {
-    url: 'http://198.204.234.10:6175/live',
+    url: 'http://104.238.205.103:8156/live',
     label: 'La Centro 96.3 FM',
   },
   pinares: {
-    url: 'http://198.204.234.10:6184/live',
+    url: 'http://104.238.205.103:8520/live',
     label: 'Radio Pinares 91.5 FM',
   },
   sensa: {
-    url: 'http://198.204.234.10:6185/live',
+    url: 'http://104.238.205.103:8516/live',
     label: 'Sensa Stereo 99.1 FM',
   },
   sentimientos: {
-    url: 'http://198.204.234.10:6186/live',
+    url: 'http://104.238.205.103:8526/live',
     label: 'Sentimientos 95.7 FM',
   },
 };

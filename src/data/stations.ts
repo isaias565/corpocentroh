@@ -89,7 +89,7 @@ export const STATIONS: RadioStation[] = [
     surfaceTint: '#EAF2EE',
     coverImage: '/src/assets/images/station_lacentro.png',
     streamProxyUrl: '/api/stream/lacentro',
-    directStreamUrl: 'http://198.204.234.10:6175/live',
+    directStreamUrl: 'http://104.238.205.103:8156/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
     schedule: [
       {
@@ -151,7 +151,7 @@ export const STATIONS: RadioStation[] = [
     surfaceTint: '#E8F3F0',
     coverImage: '/src/assets/images/station_pinares.png',
     streamProxyUrl: '/api/stream/pinares',
-    directStreamUrl: 'http://198.204.234.10:6184/live',
+    directStreamUrl: 'http://104.238.205.103:8520/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
     schedule: [
       {
@@ -204,7 +204,7 @@ export const STATIONS: RadioStation[] = [
     surfaceTint: '#FBF3E6',
     coverImage: '/src/assets/images/station_sensa.png',
     streamProxyUrl: '/api/stream/sensa',
-    directStreamUrl: 'http://198.204.234.10:6185/live',
+    directStreamUrl: 'http://104.238.205.103:8516/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
     schedule: [
       {
@@ -257,7 +257,7 @@ export const STATIONS: RadioStation[] = [
     surfaceTint: '#F9ECEF',
     coverImage: '/src/assets/images/station_sentimientos.png',
     streamProxyUrl: '/api/stream/sentimientos',
-    directStreamUrl: 'http://198.204.234.10:6186/live',
+    directStreamUrl: 'http://104.238.205.103:8526/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
     schedule: [
       {
