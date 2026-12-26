@@ -15,7 +15,7 @@ const IS_PROD = process.env.NODE_ENV === 'production';
 
 const STREAM_TARGETS: Record<string, { url: string; label: string }> = {
   lacentro: {
-    url: 'http://104.238.205.103:8156/live',
+    url: 'http://104.238.205.103:8530/live',
     label: 'La Centro 96.3 FM',
   },
   pinares: {

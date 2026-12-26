@@ -89,7 +89,7 @@ export const STATIONS: RadioStation[] = [
     surfaceTint: '#EAF2EE',
     coverImage: '/src/assets/images/station_lacentro.webp',
     streamProxyUrl: '/api/stream/lacentro',
-    directStreamUrl: 'http://104.238.205.103:8156/live',
+    directStreamUrl: 'http://104.238.205.103:8530/live',
     whatsappCabin: CORPOCENTROH_WHATSAPP_DISPLAY,
     schedule: [
       {
